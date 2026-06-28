@@ -14,15 +14,18 @@ S = np.array([0.10, 0.15, 0.19, 0.24, 0.29,
               0.81, 0.86, 0.91, 0.95, 1.00])
 
 # Michaelis-Menten model
-def michaelis_menten(S, Vmax, Km):
+def michaelis_menten(S, Vmax, Km):#注意这里的语法：Vmax和Km是待拟合，
     return Vmax * S / (Km + S)
 
 # (b) Nonlinear fit
-params, cov = curve_fit(michaelis_menten, S, V, p0=[1.0, 0.2])
+params, cov = curve_fit(michaelis_menten, S, V, p0=[1.0, 0.2])#cov是covariance matrix。评估参数是否可靠。
+#Vmax 的估计误差有多大，Km 的估计误差有多大， 两者之间是否相关
+#p0是初始猜测值，这个函数是Scipy里面的（要拟合的函数，自变量，实验数据，初始猜测），params是一个list，里面是对应的的fit的两个参数。
 Vmax_fit, Km_fit = params
+#将得到的最优参数存在params里面。这里是list unpacking
 
 # Smooth curve for plotting
-S_smooth = np.linspace(min(S), max(S), 300)
+S_smooth = np.linspace(min(S), max(S), 300)#为了增加更多的数据点，还是用的拟合好的模型（参数已经确定）
 V_fit = michaelis_menten(S_smooth, Vmax_fit, Km_fit)
 
 plt.figure()
